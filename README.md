@@ -1,34 +1,34 @@
-# 🤖 AI Hashtag Generator
+# 🚀 AI Hashtag Generator
 
 <div align="center">
 
-![AI/ML](https://img.shields.io/badge/AI%2FML-Neural%20Networks-blue?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8%2B-green?style=for-the-badge&logo=python&logoColor=white)
+![AI/ML](https://img.shields.io/badge/AI%2FML-medium-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Stars](https://img.shields.io/github/stars/machapraveen/ai-hashtag-generator?style=for-the-badge)](https://github.com/machapraveen/ai-hashtag-generator/stargazers)
-[![Issues](https://img.shields.io/github/issues/machapraveen/ai-hashtag-generator?style=for-the-badge)](https://github.com/machapraveen/ai-hashtag-generator/issues)
 
 </div>
 
-## 🚀 Overview
+## 🎯 Overview
 
 Web app that generates hashtags from uploaded images using OpenAI's GPT-4V model
 
-This cutting-edge AI/ML project demonstrates advanced techniques in artificial intelligence, featuring Image upload, Base64 encoding, OpenAI vision API integration and state-of-the-art implementations.
+This project demonstrates advanced techniques in AI/ML, featuring cutting-edge implementations and modern development practices.
 
-## ✨ Features
+## ✨ Key Features
 
-- ✨ **Image upload**
-- ✨ **Base64 encoding**
-- ✨ **OpenAI vision API integration**
-- ✨ **Hashtag generation**
-- ✨ **Web interface**
+- 🔥 **Image upload**
+- 🔥 **Base64 encoding**
+- 🔥 **OpenAI vision API integration**
+- 🔥 **Hashtag generation**
+- 🔥 **Web interface**
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 - Python
 - Flask
@@ -36,13 +36,7 @@ This cutting-edge AI/ML project demonstrates advanced techniques in artificial i
 - HTML
 - CSS
 
-## 📋 Prerequisites
-
-- Python 3.8 or higher
-- pip package manager
-- Git for version control
-
-## ⚡ Quick Start
+## 🚀 Quick Start
 
 ### 1️⃣ Clone the Repository
 ```bash
@@ -52,28 +46,24 @@ cd ai-hashtag-generator
 
 ### 2️⃣ Install Dependencies
 ```bash
-pip install flask opencv-python
+pip install -r requirements.txt
 ```
 
 ### 3️⃣ Run the Application
 ```bash
-python app.py
+python main.py  # or app.py depending on the project structure
 ```
 
-## 🎯 Usage
+## 📖 Usage
 
-Explore the AI/ML functionality through the main application files.
-
-## 📊 Performance
-
-Performance metrics and benchmarks will be added based on testing results.
+Detailed usage instructions will be provided based on the specific project requirements and functionality.
 
 ## 🔮 Future Enhancements
 
-- [ ] Advanced model architectures
-- [ ] Real-time processing capabilities
-- [ ] Enhanced accuracy improvements
-- [ ] Mobile/edge deployment options
+- [ ] Enhanced performance optimizations
+- [ ] Additional feature implementations
+- [ ] Mobile/responsive design improvements
+- [ ] Advanced analytics and monitoring
 
 ## 🤝 Contributing
 
@@ -92,7 +82,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🌟 Acknowledgments
 
 - Thanks to the open-source community for inspiration
-- Built with passion for advancing AI/ML technology
+- Built with passion for advancing technology
 
 ## 📞 Contact
 
