@@ -1,99 +1,175 @@
-# 🚀 AI Hashtag Generator
+# AI Hashtag Generator
 
-<div align="center">
+An intelligent web application that analyzes uploaded images using OpenAI's GPT-4o-mini vision model to generate 30 relevant hashtags for social media content. Features an interactive web interface with real-time image preview and selectable hashtag management.
 
-![AI/ML](https://img.shields.io/badge/AI%2FML-medium-blue?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+## 📷 Features
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Stars](https://img.shields.io/github/stars/machapraveen/ai-hashtag-generator?style=for-the-badge)](https://github.com/machapraveen/ai-hashtag-generator/stargazers)
+- **AI-Powered Image Analysis**: Uses OpenAI's GPT-4o-mini vision model for content understanding
+- **Smart Hashtag Generation**: Automatically generates exactly 30 relevant hashtags per image
+- **Interactive Selection System**: Click-to-select hashtags with visual feedback
+- **Real-time Image Preview**: Instant preview of uploaded images before processing
+- **Base64 Image Processing**: Secure image handling and transmission
+- **Responsive Design**: Clean, modern UI with mobile-friendly layout
+- **Copy-Ready Output**: Selected hashtags formatted for easy copying to social media
 
-</div>
+## 🛠 Tech Stack
 
-## 🎯 Overview
+- **Backend**: Flask (Python web framework)
+- **AI/ML**: OpenAI GPT-4o-mini Vision API
+- **Frontend**: HTML5, CSS3, JavaScript
+- **Image Processing**: Base64 encoding for secure transmission
+- **Environment Management**: python-dotenv for configuration
 
-Web app that generates hashtags from uploaded images using OpenAI's GPT-4V model
+## 📦 Installation
 
-This project demonstrates advanced techniques in AI/ML, featuring cutting-edge implementations and modern development practices.
-
-## ✨ Key Features
-
-- 🔥 **Image upload**
-- 🔥 **Base64 encoding**
-- 🔥 **OpenAI vision API integration**
-- 🔥 **Hashtag generation**
-- 🔥 **Web interface**
-
-## 🛠️ Technology Stack
-
-- Python
-- Flask
-- OpenAI API
-- HTML
-- CSS
-
-## 🚀 Quick Start
-
-### 1️⃣ Clone the Repository
+1. Clone the repository:
 ```bash
-git clone https://github.com/machapraveen/ai-hashtag-generator.git
-cd ai-hashtag-generator
+git clone https://github.com/machapraveen/AI-Hashtag-Generator.git
+cd "AI Hashtag Generator"
 ```
 
-### 2️⃣ Install Dependencies
+2. Install required dependencies:
 ```bash
-pip install -r requirements.txt
+pip install flask requests python-dotenv
 ```
 
-### 3️⃣ Run the Application
+3. Set up your OpenAI API key:
 ```bash
-python main.py  # or app.py depending on the project structure
+# Create a .env file in the project root
+echo "OPENAI_KEY=your-openai-api-key-here" > .env
 ```
 
-## 📖 Usage
+## 🚀 Usage
 
-Detailed usage instructions will be provided based on the specific project requirements and functionality.
+1. Start the Flask application:
+```bash
+python app.py
+```
+
+2. Open your browser and navigate to `http://localhost:5000`
+
+3. Upload an image using the file input
+4. Click "Generate" to analyze the image
+5. Select desired hashtags by clicking on them
+6. Copy the selected hashtags from the text area
+
+## 🎯 How It Works
+
+### Backend Processing
+
+```python
+def encode_image(image_path):
+    with open(image_path, "rb") as image_file:
+        return base64.b64encode(image_file.read()).decode('utf-8')
+
+# OpenAI Vision API call
+payload = {
+    "model": "gpt-4o-mini",
+    "messages": [
+        {
+            "role": "system",
+            "content": "You are a hashtag generation model. When you get an image as input, your response should always contain exactly 30 hashtags separated by commas."
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "image_url",
+                    "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"}
+                }
+            ]
+        }
+    ],
+    "max_tokens": 300
+}
+```
+
+### Frontend Interaction
+
+```javascript
+function toggleHashtag(hashtag, index) {
+    const textarea = document.getElementById("selected-hashtags");
+    const button = document.getElementById(`hashtag-${index}`);
+    let selected = textarea.value.split(' ').filter(h => h.trim());
+    
+    if (selected.includes(hashtag)) {
+        selected = selected.filter(h => h !== hashtag);
+        button.classList.remove('selected');
+    } else {
+        selected.push(hashtag);
+        button.classList.add('selected');
+    }
+    
+    textarea.value = selected.join(' ');
+}
+```
+
+## 🎨 UI Components
+
+### Image Upload Section
+- File input with image format validation
+- Real-time image preview functionality
+- Generate button with loading states
+
+### Hashtag Display
+- Grid layout for hashtag buttons
+- Visual selection indicators
+- Hover effects and responsive design
+
+### Results Management
+- Read-only textarea for selected hashtags
+- Space-separated format for easy copying
+- Clear visual distinction between selected/unselected hashtags
+
+## 🔧 Configuration
+
+### Environment Variables
+```
+OPENAI_KEY=your-openai-api-key-here
+```
+
+### Supported Image Formats
+- JPEG/JPG
+- PNG
+- GIF
+- BMP
+- WebP
+
+## 📊 API Integration
+
+The application integrates with OpenAI's Chat Completions API using the vision-capable GPT-4o-mini model:
+
+- **Model**: gpt-4o-mini (cost-effective vision model)
+- **Max Tokens**: 300 (optimized for hashtag generation)
+- **System Prompt**: Specifically tuned for generating exactly 30 hashtags
+- **Image Format**: Base64-encoded JPEG with proper MIME type headers
+
+## 🎭 Example Usage
+
+1. **Upload Image**: Select a photo from your device
+2. **Generate**: The AI analyzes the image content
+3. **Results**: Receive 30 contextual hashtags like:
+   - #photography #nature #sunset #landscape
+   - #beautiful #colors #peaceful #outdoors
+   - #instagram #photooftheday #naturelover
+
+4. **Select**: Click on relevant hashtags for your post
+5. **Copy**: Use the selected hashtags in your social media posts
 
 ## 🔮 Future Enhancements
 
-- [ ] Enhanced performance optimizations
-- [ ] Additional feature implementations
-- [ ] Mobile/responsive design improvements
-- [ ] Advanced analytics and monitoring
+- Multiple image upload support
+- Hashtag popularity scoring
+- Social platform-specific optimization
+- Custom hashtag categories
+- Batch processing capabilities
+- User accounts and saved preferences
 
-## 🤝 Contributing
+## 👨‍💻 Author
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+**Macha Praveen**
+- GitHub: [@machapraveen](https://github.com/machapraveen)
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## 📄 License
 
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🌟 Acknowledgments
-
-- Thanks to the open-source community for inspiration
-- Built with passion for advancing technology
-
-## 📞 Contact
-
-**Praveen Kumar Macha** - [@machapraveen](https://github.com/machapraveen)
-
-Project Link: [https://github.com/machapraveen/ai-hashtag-generator](https://github.com/machapraveen/ai-hashtag-generator)
-
----
-
-<div align="center">
-
-**⭐ Star this repository if it helped you! ⭐**
-
-</div>
+This project is open source and available under the MIT License.
